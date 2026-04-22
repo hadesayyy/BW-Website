@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BWL Lernwebsite</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: white;
+      text-align: center;
+      padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+    nav {
+      background: #0f172a;
+      padding: 10px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .menu-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    label {
+      color: white;
+      font-weight: bold;
+    }
+    select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.96rem;
+      min-width: 260px;
+      background: white;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 22px 14px 40px;
+    }
+    .info {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    .topic {
+      display: none;
+    }
+    .topic.active {
+      display: block;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    h2 {
+      margin-top: 0;
+      color: #0f172a;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+    h3 {
+      color: #1d4ed8;
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+    ul, ol {
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    .formula {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+    .highlight {
+      background: #fef3c7;
+      border-left: 5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 700px) {
+      header h1 { font-size: 1.15rem; }
+      select { min-width: 100%; width: 100%; }
+      .menu-wrap { display: block; }
+      label { display: block; margin-bottom: 8px; }
+    }
+  </style>
+  <script>
+    function showTopic() {
+      const value = document.getElementById('topicSelect').value;
+      const topics = document.querySelectorAll('.topic');
+      topics.forEach(topic => topic.classList.remove('active'));
+      const selected = document.getElementById(value);
+      if (selected) selected.classList.add('active');
+    }
+    window.onload = showTopic;
+  </script>
+</head>
+<body>
+  <header>
+    <h1>BWL Lernwebsite</h1>
+    <p>Vollständige Schularbeits-Zusammenfassung mit Menü</p>
+  </header>
+
+  <nav>
+    <div class="menu-wrap">
+      <label for="topicSelect">Thema auswählen:</label>
+      <select id="topicSelect" onchange="showTopic()">
+        <option value="ueberblick">Überblick</option>
+        <option value="personalmanagement">1. Personalmanagement</option>
+        <option value="personalsuche">2. Personalsuche und Personalauswahl</option>
+        <option value="personaleinstellung">3. Personaleinstellung</option>
+        <option value="personalentwicklung">4. Personalentwicklung</option>
+        <option value="beendigung">5. Personalfreisetzung und Beendigung</option>
+        <option value="rechte">6. Rechte und Pflichten</option>
+        <option value="arbeitszeit">7. Arbeitszeit, Urlaub, Arbeitsverhinderung</option>
+        <option value="mutterschutz">8. Mutterschutz, Karenz, Mitbestimmung</option>
+        <option value="motivation">9. Motivation</option>
+        <option value="entlohnung">10. Entlohnung</option>
+        <option value="beurteilung">11. Personalbeurteilung und Personalcontrolling</option>
+        <option value="generationen">12. Generationen im Unternehmen</option>
+        <option value="branding">13. Employer Branding und Personalmarketing</option>
+        <option value="investition">14. Finanzierung und Investition – Grundlagen</option>
+        <option value="arten">15. Investitionsarten</option>
+        <option value="prozess">16. Investitionsprozess</option>
+        <option value="kriterien">17. Entscheidungskriterien bei Investitionen</option>
+        <option value="statisch">18. Statische Investitionsrechnungen</option>
+        <option value="grenzen">19. Grenzen statischer Verfahren</option>
+        <option value="scoring">20. Scoring-Methode</option>
+        <option value="gesamtlogik">21. Gesamtlogik bei Investitionsentscheidungen</option>
+        <option value="merksaetze">22. Wichtigste Merksätze</option>
+        <option value="pruefung">23. Sehr typische Prüfungsfragen</option>
+      </select>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div id="ueberblick" class="topic active">
+      <div class="info">
+        <h2>Überblick</h2>
+        <div class="chips">
+          <span class="chip">Personalmanagement</span>
+          <span class="chip">Arbeitsrecht</span>
+          <span class="chip">Motivation</span>
+          <span class="chip">Entlohnung</span>
+          <span class="chip">Investition</span>
+          <span class="chip">Scoring</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="personalmanagement" class="topic">
+      <div class="card">
+        <h2>1. Personalmanagement</h2>
+        <h3>1.1 Bedeutung und Ziele</h3>
+        <p>Personalmanagement sorgt dafür, dass ein Unternehmen die richtigen Mitarbeiter, in der richtigen Anzahl, mit den richtigen Qualifikationen, zur richtigen Zeit und am richtigen Ort hat.</p>
+        <ul>
+          <li>Personalbedarf planen</li>
+          <li>Personal beschaffen</li>
+          <li>Personal auswählen</li>
+          <li>Personal einsetzen</li>
+          <li>Personal entwickeln</li>
+          <li>Personal freisetzen</li>
+        </ul>
+        <h3>1.2 Personalbedarfsplanung</h3>
+        <p><strong>Quantitativer Personalbedarf:</strong> Wie viele Mitarbeiter werden benötigt?</p>
+        <ul>
+          <li>Auftragslage</li>
+          <li>Krankenstände</li>
+          <li>Kündigungen</li>
+          <li>Pensionierungen</li>
+          <li>saisonale Schwankungen</li>
+          <li>Unternehmenswachstum</li>
+        </ul>
+        <p><strong>Qualitativer Personalbedarf:</strong> Welche Qualifikationen werden benötigt?</p>
+        <ul>
+          <li>Ausbildung</li>
+          <li>Berufserfahrung</li>
+          <li>Fachwissen</li>
+          <li>soziale Kompetenzen</li>
+          <li>persönliche Eigenschaften</li>
+          <li>körperliche Anforderungen</li>
+        </ul>
+        <p>Zusätzlich wichtig: wann und wo Mitarbeiter gebraucht werden.</p>
+        <h3>1.3 Stellenbeschreibung und Anforderungsprofil</h3>
+        <p><strong>Stellenbeschreibung:</strong> beschreibt eine konkrete Stelle.</p>
+        <ul>
+          <li>Aufgaben</li>
+          <li>Ziele</li>
+          <li>Verantwortung</li>
+          <li>Befugnisse</li>
+          <li>Einordnung im Betrieb</li>
+        </ul>
+        <p><strong>Anforderungsprofil:</strong> beschreibt, was eine Person für die Stelle mitbringen muss.</p>
+        <ul>
+          <li>Ausbildung</li>
+          <li>Kenntnisse</li>
+          <li>Berufserfahrung</li>
+          <li>Persönlichkeit</li>
+          <li>Zusatzqualifikationen</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="personalsuche" class="topic">
+      <div class="card">
+        <h2>2. Personalsuche und Personalauswahl</h2>
+        <h3>2.1 Personalsuche</h3>
+        <p><strong>Interne Personalsuche:</strong> Mitarbeiter werden aus dem eigenen Unternehmen genommen.</p>
+        <ul>
+          <li>Versetzung</li>
+          <li>Beförderung</li>
+        </ul>
+        <p><strong>Vorteile:</strong></p>
+        <ul>
+          <li>schnell</li>
+          <li>günstig</li>
+          <li>Mitarbeiter kennen den Betrieb</li>
+          <li>motivierend für Mitarbeiter</li>
+        </ul>
+        <p><strong>Nachteile:</strong></p>
+        <ul>
+          <li>kleinere Auswahl</li>
+          <li>keine neuen Ideen</li>
+          <li>Lücke an anderer Stelle</li>
+        </ul>
+        <p><strong>Externe Personalsuche:</strong> Neue Mitarbeiter kommen von außen.</p>
+        <ul>
+          <li>Stellenanzeigen</li>
+          <li>AMS</li>
+          <li>Online-Jobbörsen</li>
+          <li>Social Media</li>
+          <li>Personalberater</li>
+          <li>Messen</li>
+        </ul>
+        <p><strong>Vorteile:</strong></p>
+        <ul>
+          <li>größere Auswahl</li>
+          <li>neue Ideen</li>
+          <li>neues Wissen</li>
+        </ul>
+        <p><strong>Nachteile:</strong></p>
+        <ul>
+          <li>teurer</li>
+          <li>dauert länger</li>
+          <li>Einarbeitung nötig</li>
+        </ul>
+
+        <h3>2.2 Bewerbungsunterlagen</h3>
+        <ul>
+          <li>Bewerbungsschreiben</li>
+          <li>Lebenslauf</li>
+          <li>Zeugnisse</li>
+        </ul>
+        <p>Unternehmen achten auf passende Ausbildung, passende Erfahrung, Vollständigkeit, Lücken im Lebenslauf, viele Jobwechsel und den Online-Auftritt.</p>
+
+        <h3>2.3 Bewerbungsschreiben</h3>
+        <p>Ziel: Motivation und Eignung zeigen.</p>
+        <ul>
+          <li>individuell</li>
+          <li>fehlerfrei</li>
+          <li>auf die Stelle bezogen</li>
+          <li>meist maximal eine Seite</li>
+        </ul>
+        <p><strong>Aufbau:</strong> Absender, Empfänger, Datum, Betreff, Anrede, Einleitung, Hauptteil, Schlussteil, Grußformel, Unterschrift, Beilagen.</p>
+
+        <h3>2.4 Lebenslauf</h3>
+        <ul>
+          <li>persönliche Daten</li>
+          <li>Ausbildung</li>
+          <li>Berufserfahrung</li>
+          <li>Kenntnisse und Fähigkeiten</li>
+          <li>eventuell Hobbys</li>
+        </ul>
+        <p>Wichtig: übersichtlich, aktuell, wahrheitsgemäß, Lücken möglichst erklären.</p>
+
+        <h3>2.5 Onlinebewerbung</h3>
+        <ul>
+          <li>E-Mail</li>
+          <li>Online-Formular</li>
+          <li>Jobplattform</li>
+        </ul>
+        <p>Wichtig: seriöse E-Mail-Adresse, PDF-Dateien, richtige Dateigröße, vollständige Unterlagen, saubere Formatierung.</p>
+
+        <h3>2.6 KI im Bewerbungsprozess</h3>
+        <ul>
+          <li>Vorauswahl von Bewerbungen</li>
+          <li>Abgleich mit Anforderungsprofilen</li>
+          <li>Sortieren von Unterlagen</li>
+        </ul>
+        <div class="highlight">Problem: mögliche Diskriminierung und fehlerhafte Auswahl. Menschliche Kontrolle ist wichtig.</div>
+
+        <h3>2.7 Auswahlverfahren</h3>
+        <ul>
+          <li>Vorstellungsgespräch</li>
+          <li>Telefoninterview</li>
+          <li>Videointerview</li>
+          <li>Arbeitsproben</li>
+          <li>Tests</li>
+          <li>Assessment Center</li>
+        </ul>
+        <p><strong>Assessment Center:</strong> mehrere Bewerber gleichzeitig, Gruppenaufgaben, Beobachtung unter Stress, oft bei Führungspositionen.</p>
+
+        <h3>2.8 Bewerbungsgespräch</h3>
+        <ul>
+          <li>Begrüßung</li>
+          <li>Vorstellung</li>
+          <li>Fragen zum Lebenslauf</li>
+          <li>Fragen zur Motivation</li>
+          <li>Fragen zu Stärken und Schwächen</li>
+          <li>Informationen zum Unternehmen</li>
+          <li>Abschluss</li>
+        </ul>
+        <p>Wichtiges Verhalten: pünktlich, passende Kleidung, vorbereitet sein, höflich und freundlich, Fragen stellen, Handy ausschalten.</p>
+
+        <h3>2.9 Bewerbungsfoto</h3>
+        <p>Soll professionell wirken.</p>
+        <ul>
+          <li>neutraler Hintergrund</li>
+          <li>gepflegtes Aussehen</li>
+          <li>passende Kleidung</li>
+        </ul>
+        <p>Nicht geeignet: Selfies, Urlaubsfotos, unpassende Kleidung.</p>
+      </div>
+    </div>
+
+    <div id="personaleinstellung" class="topic">
+      <div class="card">
+        <h2>3. Personaleinstellung</h2>
+        <h3>3.1 Arbeitsvertrag und Dienstzettel</h3>
+        <p>Im Arbeitsvertrag bzw. Dienstzettel stehen wichtige Informationen über das Arbeitsverhältnis.</p>
+        <ul>
+          <li>Beginn</li>
+          <li>Arbeitsort</li>
+          <li>Tätigkeit</li>
+          <li>Arbeitszeit</li>
+          <li>Entgelt</li>
+          <li>Urlaub</li>
+          <li>Kündigungsfristen</li>
+          <li>Kollektivvertrag</li>
+        </ul>
+        <p>Außerdem wichtig: Arbeitgeber muss bei der Sozialversicherung anmelden.</p>
+      </div>
+    </div>
+
+    <div id="personalentwicklung" class="topic">
+      <div class="card">
+        <h2>4. Personalentwicklung</h2>
+        <h3>4.1 Bedeutung</h3>
+        <p>Personalentwicklung umfasst alle Maßnahmen der Ausbildung, Fortbildung und Weiterbildung.</p>
+        <p><strong>Ziele für den Betrieb:</strong></p>
+        <ul>
+          <li>qualifizierte Mitarbeiter</li>
+          <li>bessere Leistung</li>
+          <li>höhere Wettbewerbsfähigkeit</li>
+          <li>Mitarbeiterbindung</li>
+          <li>weniger externe Neueinstellungen</li>
+        </ul>
+        <p><strong>Ziele für Mitarbeiter:</strong></p>
+        <ul>
+          <li>persönliche Entwicklung</li>
+          <li>bessere Karrierechancen</li>
+          <li>höheres Einkommen</li>
+          <li>mehr Einsatzmöglichkeiten</li>
+        </ul>
+        <h3>4.2 Methoden der Personalentwicklung</h3>
+        <ul>
+          <li><strong>Into-the-Job:</strong> Vorbereitung auf eine Tätigkeit, zum Beispiel Onboarding, Traineeprogramm</li>
+          <li><strong>On-the-Job:</strong> Lernen direkt am Arbeitsplatz, zum Beispiel Einschulung, Coaching, Training durch Vorgesetzte</li>
+          <li><strong>Near-the-Job:</strong> Entwicklung nahe am Arbeitsplatz, zum Beispiel Projektarbeit, Qualitätszirkel, Feedbackgespräche</li>
+          <li><strong>Along-the-Job:</strong> begleitende Entwicklung während der Karriere, zum Beispiel Mitarbeitergespräche, Karriereplanung, Führungskräfteprogramme</li>
+          <li><strong>Off-the-Job:</strong> Lernen außerhalb des Arbeitsplatzes, zum Beispiel Seminar, Kurs, E-Learning, berufsbegleitende Ausbildung</li>
+          <li><strong>Out-of-the-Job:</strong> Unterstützung beim Austritt, zum Beispiel Outplacement, Ruhestandsvorbereitung</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="beendigung" class="topic">
+      <div class="card">
+        <h2>5. Personalfreisetzung und Beendigung des Arbeitsverhältnisses</h2>
+        <h3>5.1 Gründe</h3>
+        <p>Personalfreisetzung wird nötig, wenn weniger Personal gebraucht wird.</p>
+        <h3>5.2 Arten der Beendigung</h3>
+        <ul>
+          <li><strong>Zeitablauf:</strong> Bei befristeten Verträgen endet das Arbeitsverhältnis automatisch.</li>
+          <li><strong>Kündigung:</strong> ordentliche Beendigung mit Frist.</li>
+          <li><strong>Entlassung:</strong> fristlose Beendigung durch den Arbeitgeber bei schwerem Fehlverhalten.</li>
+          <li><strong>Austritt:</strong> fristlose Beendigung durch den Arbeitnehmer bei schwerem Fehlverhalten des Arbeitgebers.</li>
+          <li><strong>Einvernehmliche Auflösung:</strong> Beide Seiten stimmen der Beendigung zu.</li>
+        </ul>
+        <p><strong>Kündigungsfrist Arbeitnehmer:</strong> meist 1 Monat, oft zum Monatsende.</p>
+        <p><strong>Kündigungsfrist Arbeitgeber:</strong></p>
+        <ul>
+          <li>1–2 Jahre: 6 Wochen</li>
+          <li>3–5 Jahre: 2 Monate</li>
+          <li>6–15 Jahre: 3 Monate</li>
+          <li>16–25 Jahre: 4 Monate</li>
+          <li>ab 26 Jahren: 5 Monate</li>
+        </ul>
+        <p><strong>Entlassungsgründe:</strong> Diebstahl, grobe Beleidigung, Arbeitsverweigerung.</p>
+        <p><strong>Austrittsgründe:</strong> kein Gehalt, Belästigung, gefährliche Arbeit.</p>
+        <h3>5.3 Kündigungsschutz</h3>
+        <ul>
+          <li>Schwangere</li>
+          <li>Personen in Karenz</li>
+          <li>Betriebsratsmitglieder</li>
+          <li>begünstigt Behinderte</li>
+        </ul>
+        <h3>5.4 Ansprüche bei Beendigung</h3>
+        <ul>
+          <li>offenes Gehalt</li>
+          <li>Urlaubsersatzleistung</li>
+          <li>Sonderzahlungen</li>
+          <li>Arbeitszeugnis</li>
+          <li>Postensuchtage bei Kündigung durch den Arbeitgeber</li>
+        </ul>
+        <div class="highlight">Wichtig: Das Zeugnis darf nicht negativ formuliert sein.</div>
+      </div>
+    </div>
+
+    <div id="rechte" class="topic">
+      <div class="card">
+        <h2>6. Rechte und Pflichten im Arbeitsverhältnis</h2>
+        <h3>6.1 Pflichten des Arbeitgebers</h3>
+        <ul>
+          <li>Entgelt zahlen</li>
+          <li>Fürsorgepflicht</li>
+          <li>Gesundheit schützen</li>
+          <li>Gleichbehandlung</li>
+          <li>Schutz bestimmter Gruppen</li>
+        </ul>
+        <h3>6.2 Pflichten des Arbeitnehmers</h3>
+        <ul>
+          <li>Arbeit leisten</li>
+          <li>Treuepflicht</li>
+          <li>Betriebsgeheimnisse wahren</li>
+          <li>keine Konkurrenz</li>
+          <li>keine Bestechung</li>
+          <li>Verhalten, das dem Unternehmen nicht schadet</li>
+        </ul>
+        <h3>6.3 Stufenbau der Rechtsquellen</h3>
+        <ol>
+          <li>EU-Recht</li>
+          <li>Gesetze</li>
+          <li>Kollektivvertrag</li>
+          <li>Betriebsvereinbarung</li>
+          <li>Arbeitsvertrag</li>
+        </ol>
+        <p>Untere Ebenen dürfen nicht schlechter sein als obere.</p>
+      </div>
+    </div>
+
+    <div id="arbeitszeit" class="topic">
+      <div class="card">
+        <h2>7. Arbeitszeit, Urlaub, Arbeitsverhinderung</h2>
+        <h3>7.1 Arbeitszeit</h3>
+        <ul>
+          <li>Normalarbeitszeit: 8 Stunden pro Tag, 40 Stunden pro Woche</li>
+          <li>Höchstarbeitszeit: 12 Stunden pro Tag, 60 Stunden pro Woche</li>
+          <li>Pause: ab mehr als 6 Stunden mindestens 30 Minuten</li>
+          <li>Ruhezeit: mindestens 11 Stunden</li>
+          <li>Überstunden: Zuschlag von 50 % oder 100 % oder Zeitausgleich</li>
+          <li>Gleitzeit: flexible Arbeitszeiten</li>
+        </ul>
+        <h3>7.2 Urlaub</h3>
+        <ul>
+          <li>25 Urlaubstage pro Jahr</li>
+          <li>voller Anspruch nach 6 Monaten</li>
+          <li>ab 26 Dienstjahren: 30 Tage</li>
+        </ul>
+        <p>Wichtig: Urlaub muss vereinbart werden.</p>
+        <h3>7.3 Arbeitsverhinderung</h3>
+        <ul>
+          <li>Krankheit</li>
+          <li>Unfall</li>
+        </ul>
+        <p>Wichtig: sofort melden, Krankmeldung meist spätestens nach 3 Tagen, Entgelt wird für eine gewisse Zeit weitergezahlt.</p>
+      </div>
+    </div>
+
+    <div id="mutterschutz" class="topic">
+      <div class="card">
+        <h2>8. Mutterschutz, Karenz, Mitbestimmung</h2>
+        <h3>8.1 Mutterschutz</h3>
+        <ul>
+          <li>8 Wochen vor der Geburt</li>
+          <li>8 Wochen nach der Geburt</li>
+          <li>in dieser Zeit absolutes Beschäftigungsverbot</li>
+        </ul>
+        <h3>8.2 Karenz</h3>
+        <ul>
+          <li>bis zum 2. Geburtstag des Kindes</li>
+          <li>Eltern können sich aufteilen</li>
+          <li>kein Gehalt, aber Kinderbetreuungsgeld</li>
+        </ul>
+        <h3>8.3 Betriebsrat und Betriebsversammlung</h3>
+        <ul>
+          <li>Betriebsrat vertritt Arbeitnehmer</li>
+          <li>ab 5 Mitarbeitern möglich</li>
+          <li>Wahl: aktiv ab 16 Jahren</li>
+          <li>passiv ab 18 Jahren und 6 Monate im Betrieb</li>
+          <li>Betriebsversammlung: alle Mitarbeiter, mindestens einmal pro Jahr</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="motivation" class="topic">
+      <div class="card">
+        <h2>9. Motivation</h2>
+        <h3>9.1 Maslow</h3>
+        <ul>
+          <li>Essen und Getränke: Grundbedürfnisse</li>
+          <li>sicherer Arbeitsplatz: Sicherheitsbedürfnisse</li>
+          <li>gutes Betriebsklima, Teamevents: soziale Bedürfnisse</li>
+          <li>Lob, Firmenauto, Status: Anerkennung</li>
+          <li>Weiterbildung, interessante Projekte: Selbstverwirklichung</li>
+        </ul>
+        <h3>9.2 Herzberg</h3>
+        <p><strong>Motivatoren:</strong> schaffen Zufriedenheit</p>
+        <ul>
+          <li>Erfolg</li>
+          <li>Anerkennung</li>
+          <li>Verantwortung</li>
+          <li>interessante Arbeit</li>
+          <li>Aufstiegschancen</li>
+        </ul>
+        <p><strong>Hygienefaktoren:</strong> verhindern Unzufriedenheit</p>
+        <ul>
+          <li>Gehalt</li>
+          <li>Arbeitsplatz</li>
+          <li>Sicherheit</li>
+          <li>Kollegen</li>
+          <li>Arbeitsbedingungen</li>
+        </ul>
+        <h3>9.3 Arbeitsorganisation</h3>
+        <ul>
+          <li>Job Rotation: Arbeitsplatzwechsel</li>
+          <li>Job Enlargement: mehr gleichartige Aufgaben</li>
+          <li>Job Enrichment: mehr Verantwortung</li>
+        </ul>
+        <h3>9.4 Maßnahmen zur Motivation</h3>
+        <ul>
+          <li>Betriebsausflug</li>
+          <li>Fitnessangebote</li>
+          <li>gesundes Essen</li>
+          <li>Altersvorsorge</li>
+          <li>Homeoffice</li>
+          <li>Weiterbildung</li>
+          <li>Boni</li>
+          <li>Gesundheitsprogramme</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="entlohnung" class="topic">
+      <div class="card">
+        <h2>10. Entlohnung</h2>
+        <h3>10.1 Entlohnungsformen</h3>
+        <ul>
+          <li><strong>Zeitlohn:</strong> Bezahlung nach Zeit, zum Beispiel Stunden oder Monat</li>
+          <li><strong>Akkordlohn:</strong> Bezahlung nach Menge bzw. Stückzahl</li>
+          <li><strong>Prämienlohn:</strong> zusätzliche Belohnung für besondere Leistung</li>
+        </ul>
+        <h3>10.2 Anforderungen an Entlohnung</h3>
+        <ul>
+          <li>leistungsgerecht</li>
+          <li>qualifikationsgerecht</li>
+          <li>marktgerecht</li>
+          <li>sozial gerecht</li>
+        </ul>
+        <h3>10.3 Sozialleistungen und Beteiligungen</h3>
+        <p><strong>Arten:</strong> gesetzlich, kollektivvertraglich, freiwillig</p>
+        <p><strong>Beteiligungen:</strong></p>
+        <ul>
+          <li>Erfolgsbeteiligung</li>
+          <li>Gewinnbeteiligung</li>
+          <li>Kapitalbeteiligung</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="beurteilung" class="topic">
+      <div class="card">
+        <h2>11. Personalbeurteilung und Personalcontrolling</h2>
+        <h3>11.1 Personalbeurteilung</h3>
+        <p><strong>Ziel:</strong></p>
+        <ul>
+          <li>Leistung bewerten</li>
+          <li>Potenzial erkennen</li>
+          <li>Entwicklung ermöglichen</li>
+          <li>Motivation fördern</li>
+        </ul>
+        <p><strong>Formen:</strong></p>
+        <ul>
+          <li>Beurteilung durch Vorgesetzte</li>
+          <li>Selbstbeurteilung</li>
+          <li>Kollegenbeurteilung</li>
+          <li>360°-Feedback</li>
+        </ul>
+        <p><strong>Verfahren:</strong> Skalen, Zielerreichung</p>
+        <p><strong>Beurteilungsfehler:</strong></p>
+        <ul>
+          <li>Halo-Effekt</li>
+          <li>selektive Wahrnehmung</li>
+          <li>Ähnlichkeitseffekt</li>
+          <li>Recency-Effekt</li>
+        </ul>
+        <h3>11.2 Personalcontrolling</h3>
+        <ul>
+          <li>planen</li>
+          <li>steuern</li>
+          <li>kontrollieren</li>
+        </ul>
+        <div class="formula">Personalintensität = Personalkosten / Betriebsleistung</div>
+        <p>Sie zeigt, wie hoch der Anteil der Personalkosten ist.</p>
+      </div>
+    </div>
+
+    <div id="generationen" class="topic">
+      <div class="card">
+        <h2>12. Generationen im Unternehmen</h2>
+        <ul>
+          <li>Babyboomer: Sicherheit</li>
+          <li>Generation X: Work-Life-Balance</li>
+          <li>Generation Y: Sinn und Flexibilität</li>
+          <li>Generation Z: Feedback und Entwicklung</li>
+          <li>Generation Alpha: stark digital geprägt</li>
+        </ul>
+        <p><strong>Probleme:</strong> unterschiedliche Vorstellungen, Technikunterschiede, Konflikte</p>
+        <p><strong>Lösungen:</strong> Weiterbildung, flexible Arbeitszeiten, gute Kommunikation, Erfahrung nutzen</p>
+      </div>
+    </div>
+
+    <div id="branding" class="topic">
+      <div class="card">
+        <h2>13. Employer Branding und Personalmarketing</h2>
+        <h3>Employer Branding</h3>
+        <p>Langfristiger Aufbau eines guten Arbeitgeberimages.</p>
+        <ul>
+          <li>Imagekampagnen</li>
+          <li>Bewertungen</li>
+          <li>Benefits sichtbar machen</li>
+        </ul>
+        <h3>Personalmarketing</h3>
+        <p>Konkrete Maßnahmen zur Gewinnung von Mitarbeitern.</p>
+        <ul>
+          <li>Social Media Recruiting</li>
+          <li>Karriereseite</li>
+          <li>Messen</li>
+          <li>Praktika</li>
+        </ul>
+        <div class="highlight"><strong>Unterschied:</strong> Branding = Image und Ruf, Marketing = konkrete Umsetzung.</div>
+        <p>Warum es wichtiger wird: Fachkräftemangel, mehr Konkurrenz um Mitarbeiter, Mitarbeiter wählen Unternehmen stärker aus.</p>
+      </div>
+    </div>
+
+    <div id="investition" class="topic">
+      <div class="card">
+        <h2>14. Finanzierung und Investition – Grundlagen</h2>
+        <h3>Bilanz</h3>
+        <ul>
+          <li>Aktivseite: Vermögen</li>
+          <li>Passivseite: Kapital</li>
+        </ul>
+        <p><strong>Beispiele:</strong></p>
+        <ul>
+          <li>Sachanlagen: Maschinen</li>
+          <li>immaterielle Anlagen: Patente</li>
+          <li>Forderungen: offene Zahlungen von Kunden</li>
+        </ul>
+        <h3>Managementebenen</h3>
+        <ul>
+          <li>normativ</li>
+          <li>strategisch</li>
+          <li>operativ</li>
+        </ul>
+        <h3>Warum Finanzplanung wichtig ist</h3>
+        <ul>
+          <li>Risiken vermeiden</li>
+          <li>Liquidität sichern</li>
+          <li>bessere Entscheidungen treffen</li>
+        </ul>
+        <div class="highlight">Bilanzwirkung einer Investition mit Kredit: Aktiv steigt und Passiv steigt.</div>
+      </div>
+    </div>
+
+    <div id="arten" class="topic">
+      <div class="card">
+        <h2>15. Investitionsarten</h2>
+        <h3>Nach Investitionsgut</h3>
+        <ul>
+          <li>Sachinvestition</li>
+          <li>Finanzinvestition</li>
+          <li>immaterielle Investition</li>
+        </ul>
+        <h3>Nach Anlass</h3>
+        <ul>
+          <li>Neuinvestition</li>
+          <li>Ersatzinvestition</li>
+          <li>Rationalisierungsinvestition</li>
+          <li>Erweiterungsinvestition</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="prozess" class="topic">
+      <div class="card">
+        <h2>16. Investitionsprozess</h2>
+        <ol>
+          <li>Planung</li>
+          <li>Entscheidung</li>
+          <li>Durchführung</li>
+          <li>Kontrolle</li>
+        </ol>
+      </div>
+    </div>
+
+    <div id="kriterien" class="topic">
+      <div class="card">
+        <h2>17. Entscheidungskriterien bei Investitionen</h2>
+        <h3>Quantitative Kriterien</h3>
+        <ul>
+          <li>Kosten</li>
+          <li>Gewinn</li>
+          <li>Rentabilität</li>
+          <li>Amortisation</li>
+          <li>Betriebskosten</li>
+        </ul>
+        <h3>Qualitative Kriterien</h3>
+        <ul>
+          <li>Qualität</li>
+          <li>Umweltfreundlichkeit</li>
+          <li>Komfort</li>
+          <li>Image</li>
+          <li>Service</li>
+          <li>Garantie</li>
+          <li>Zuverlässigkeit</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="statisch" class="topic">
+      <div class="card">
+        <h2>18. Statische Investitionsrechnungen</h2>
+        <h3>18.1 Kostenvergleichsrechnung</h3>
+        <p>Ziel: niedrigste Kosten.</p>
+        <ul>
+          <li>Abschreibung</li>
+          <li>kalkulatorische Zinsen</li>
+          <li>fixe Kosten</li>
+          <li>variable Kosten</li>
+        </ul>
+        <p>Entscheidung: Die Alternative mit den geringsten Gesamtkosten ist besser.</p>
+        <p><strong>Vorteile:</strong> einfach, schnell, wenig Daten nötig</p>
+        <p><strong>Nachteile:</strong> Zeitwert des Geldes fehlt, Erlöse werden ignoriert, nur Durchschnittswerte</p>
+
+        <h3>18.2 Gewinnvergleichsrechnung</h3>
+        <div class="formula">Gewinn = Erlöse – Kosten</div>
+        <p>Entscheidung: Die Alternative mit dem höchsten Gewinn ist besser.</p>
+        <p><strong>Vorteil:</strong> Erlöse werden berücksichtigt</p>
+        <p><strong>Nachteil:</strong> Kapitalbedarf wird nicht direkt berücksichtigt, Zeitwert fehlt</p>
+
+        <h3>18.3 Rentabilitätsvergleichsrechnung</h3>
+        <p>Ziel: Effizienz des eingesetzten Kapitals.</p>
+        <p>Entscheidung: Die Alternative mit der höchsten Rentabilität ist besser.</p>
+        <div class="highlight">Eine Investition kann zwar den höheren Gewinn bringen, aber trotzdem die schlechtere Rentabilität haben, wenn viel mehr Kapital gebunden wird.</div>
+
+        <h3>18.4 Amortisationsrechnung</h3>
+        <p>Sie zeigt, wie schnell eine Investition ihr eingesetztes Kapital zurückverdient.</p>
+        <p>Entscheidung: Die Investition mit der kürzeren Amortisationsdauer ist günstiger.</p>
+        <p>Aussage: wichtig für Risiko und Liquidität.</p>
+        <p><strong>Warum nur Ergänzung:</strong></p>
+        <ul>
+          <li>zeigt nur die Dauer</li>
+          <li>sagt nicht genug über den gesamten Erfolg</li>
+          <li>Zeitwert fehlt</li>
+        </ul>
+        <p><strong>Kumulationsmethode:</strong> wenn die Rückflüsse von Jahr zu Jahr unterschiedlich sind.</p>
+
+        <h3>18.5 Kritische Menge</h3>
+        <p>Wird eingesetzt, wenn bei einer Alternative die Fixkosten höher, die variablen Kosten aber niedriger sind.</p>
+        <p>Unter der kritischen Menge ist eine Alternative günstiger, über der kritischen Menge die andere.</p>
+        <div class="highlight">Merksatz: Hohe Fixkosten lohnen sich eher bei hoher Auslastung.</div>
+      </div>
+    </div>
+
+    <div id="grenzen" class="topic">
+      <div class="card">
+        <h2>19. Grenzen statischer Verfahren</h2>
+        <ul>
+          <li>nur eine Periode wird betrachtet</li>
+          <li>Kosten und Erlöse werden oft als konstant angenommen</li>
+          <li>Zeitwert des Geldes fehlt</li>
+          <li>qualitative Faktoren werden nicht ausreichend berücksichtigt</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="scoring" class="topic">
+      <div class="card">
+        <h2>20. Scoring-Methode</h2>
+        <p>Sie verbindet quantitative und qualitative Kriterien.</p>
+        <ol>
+          <li>Kriterien festlegen</li>
+          <li>Gewichtung festlegen</li>
+          <li>Alternativen bewerten</li>
+          <li>Punkte mit Gewichtung multiplizieren</li>
+          <li>Punkte aufsummieren</li>
+        </ol>
+        <p>Entscheidung: Die höchste Punktezahl gewinnt.</p>
+        <p><strong>Vorteile:</strong> berücksichtigt auch weiche Faktoren, flexibel, realitätsnah</p>
+        <p><strong>Nachteile:</strong> subjektiv, Gewichtung beeinflusst das Ergebnis stark</p>
+        <div class="highlight">Wichtige Prüfungslogik: Bei Scoring-Aufgaben zählt die Begründung sehr stark.</div>
+      </div>
+    </div>
+
+    <div id="gesamtlogik" class="topic">
+      <div class="card">
+        <h2>21. Gesamtlogik bei Investitionsentscheidungen</h2>
+        <ul>
+          <li>Kostenvergleich: Welche Alternative ist am billigsten?</li>
+          <li>Gewinnvergleich: Welche bringt den höchsten Gewinn?</li>
+          <li>Rentabilität: Welche setzt Kapital am effizientesten ein?</li>
+          <li>Amortisation: Welche zahlt sich am schnellsten zurück?</li>
+          <li>Scoring: Welche ist insgesamt am besten?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="merksaetze" class="topic">
+      <div class="card">
+        <h2>22. Wichtigste Merksätze für die Schularbeit</h2>
+        <h3>Personalmanagement</h3>
+        <ul>
+          <li>Quantitativ = wie viele Mitarbeiter</li>
+          <li>Qualitativ = welche Fähigkeiten</li>
+          <li>intern = aus dem Betrieb</li>
+          <li>extern = von außen</li>
+          <li>Kündigung = mit Frist</li>
+          <li>Entlassung/Austritt = sofort</li>
+          <li>Mutterschutz = 8 Wochen vor und 8 Wochen nach Geburt</li>
+          <li>Karenz = bis 2. Geburtstag</li>
+          <li>Arbeitszeit = 8 Stunden pro Tag, 40 Stunden pro Woche</li>
+          <li>Urlaub = 25 Tage</li>
+        </ul>
+        <h3>Motivation</h3>
+        <ul>
+          <li>Maslow: Bedürfnisse von unten nach oben</li>
+          <li>Herzberg: Motivatoren schaffen Zufriedenheit, Hygienefaktoren verhindern Unzufriedenheit</li>
+          <li>Job Rotation = wechseln</li>
+          <li>Job Enlargement = mehr Aufgaben</li>
+          <li>Job Enrichment = mehr Verantwortung</li>
+        </ul>
+        <h3>Entlohnung</h3>
+        <ul>
+          <li>Zeitlohn = nach Zeit</li>
+          <li>Akkordlohn = nach Menge</li>
+          <li>Prämie = Leistungszuschlag</li>
+        </ul>
+        <h3>Investition</h3>
+        <ul>
+          <li>Kostenvergleich = niedrigste Kosten</li>
+          <li>Gewinnvergleich = höchster Gewinn</li>
+          <li>Rentabilität = höchste Effizienz</li>
+          <li>Amortisation = kürzeste Rückflusszeit</li>
+          <li>Scoring = beste Gesamtlösung</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="pruefung" class="topic">
+      <div class="card">
+        <h2>23. Sehr typische Prüfungsfragen</h2>
+        <ul>
+          <li>Unterschied zwischen quantitativem und qualitativem Personalbedarf</li>
+          <li>Vorteile und Nachteile interner und externer Personalsuche</li>
+          <li>Bestandteile von Bewerbungsunterlagen</li>
+          <li>Unterschiede zwischen Kündigung, Entlassung und Austritt</li>
+          <li>Arbeitszeit, Urlaub, Mutterschutz, Karenz</li>
+          <li>Unterschied zwischen Motivatoren und Hygienefaktoren</li>
+          <li>Zeitlohn, Akkordlohn, Prämienlohn</li>
+          <li>Zweck von Personalbeurteilung und Personalcontrolling</li>
+          <li>Unterschied zwischen Employer Branding und Personalmarketing</li>
+          <li>Unterschiede zwischen Kostenvergleich, Gewinnvergleich, Rentabilität und Amortisation</li>
+          <li>Warum Amortisation nur als Ergänzung verwendet wird</li>
+          <li>Wozu die Scoring-Methode dient</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
